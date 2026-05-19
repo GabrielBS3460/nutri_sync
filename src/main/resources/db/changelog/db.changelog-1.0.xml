@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <changeSet id="1" author="gabriel">
+        <createTable tableName="users">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="username" type="VARCHAR(255)">
+                <constraints unique="true" nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(255)">
+                <constraints unique="true" nullable="false"/>
+            </column>
+            <column name="password" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="gabriel">
+        <createTable tableName="profiles">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="UUID">
+                <constraints unique="true" nullable="false" foreignKeyName="fk_profile_user" referencedTableName="users" referencedColumnNames="id"/>
+            </column>
+            <column name="age" type="INT"/>
+            <column name="weight" type="DECIMAL(5,2)"/>
+            <column name="height" type="DECIMAL(5,2)"/>
+            <column name="gender" type="VARCHAR(20)"/>
+            <column name="activity_level" type="VARCHAR(50)"/>
+            <column name="goal" type="VARCHAR(50)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="3" author="gabriel">
+        <createTable tableName="workouts">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="UUID">
+                <constraints nullable="false" foreignKeyName="fk_workout_user" referencedTableName="users" referencedColumnNames="id"/>
+            </column>
+            <column name="type" type="VARCHAR(50)"/>
+            <column name="frequency_week" type="INT"/>
+            <column name="duration_minutes" type="INT"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="4" author="gabriel">
+        <createTable tableName="diet_plans">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="UUID">
+                <constraints nullable="false" foreignKeyName="fk_diet_user" referencedTableName="users" referencedColumnNames="id"/>
+            </column>
+            <column name="total_calories" type="INT"/>
+            <column name="protein_g" type="INT"/>
+            <column name="carbs_g" type="INT"/>
+            <column name="fats_g" type="INT"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>
